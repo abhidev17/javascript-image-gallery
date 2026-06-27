@@ -1,0 +1,410 @@
+/* ============================================================
+   JAVASCRIPT IMAGE GALLERY — style.css
+   Concepts showcased: CSS Variables, Flexbox, Grid,
+   Transitions, Media Queries, :focus-visible
+   ============================================================ */
+
+/* ── 1. DESIGN TOKENS (CSS Variables) ──────────────────────── */
+:root {
+  /* Light-mode palette */
+  --bg:           #f0f2f5;
+  --surface:      #ffffff;
+  --surface-2:    #e8eaed;
+  --border:       #d1d5db;
+  --text-primary: #111827;
+  --text-muted:   #6b7280;
+  --accent:       #6366f1;      /* indigo */
+  --accent-dark:  #4f46e5;
+  --accent-glow:  rgba(99, 102, 241, 0.35);
+  --thumb-ring:   #6366f1;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:    0 4px 12px rgba(0,0,0,.10);
+  --shadow-lg:    0 10px 30px rgba(0,0,0,.14);
+  --radius:       12px;
+  --thumb-radius: 8px;
+  --transition:   0.25s ease;
+}
+
+/* Dark-mode overrides — toggled via JS by adding .dark-mode to <body> */
+body.dark-mode {
+  --bg:           #0f1117;
+  --surface:      #1a1d27;
+  --surface-2:    #252836;
+  --border:       #343848;
+  --text-primary: #f3f4f6;
+  --text-muted:   #9ca3af;
+  --accent:       #818cf8;
+  --accent-dark:  #6366f1;
+  --accent-glow:  rgba(129, 140, 248, 0.4);
+  --thumb-ring:   #818cf8;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,.40);
+  --shadow-md:    0 4px 12px rgba(0,0,0,.45);
+  --shadow-lg:    0 10px 30px rgba(0,0,0,.55);
+}
+
+/* ── 2. RESET & BASE ────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── 3. HEADER ──────────────────────────────────────────────── */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-icon {
+  font-size: 1.5rem;
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* Dark mode toggle button */
+.theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform 0.1s;
+}
+
+.theme-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.theme-btn:active {
+  transform: scale(0.96);
+}
+
+.theme-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ── 4. MAIN LAYOUT ─────────────────────────────────────────── */
+.gallery-wrapper {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 32px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── 5. IMAGE COUNTER ───────────────────────────────────────── */
+.image-counter {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--surface);
+  display: inline-block;
+  margin: 0 auto 16px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+/* ── 6. FEATURED IMAGE SECTION ──────────────────────────────── */
+.featured-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Row containing prev button + image + next button */
+.featured-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* The frame/card holding the large image */
+.featured-frame {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+/* Featured image itself */
+.featured-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.35s ease;
+}
+
+/* Fade overlay — used to create a smooth crossfade on image change */
+.fade-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* When JS adds .fading class, the overlay appears then disappears */
+.fade-overlay.fading {
+  opacity: 1;
+}
+
+/* ── 7. NAV BUTTONS (Prev / Next) ───────────────────────────── */
+.nav-btn {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform 0.1s,
+    box-shadow var(--transition);
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+  transform: scale(1.08);
+}
+
+.nav-btn:active {
+  transform: scale(0.94);
+}
+
+/* ── 8. KEYBOARD HINT ───────────────────────────────────────── */
+.keyboard-hint {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+/* ── 9. THUMBNAILS GRID ─────────────────────────────────────── */
+.thumbnails-section {
+  width: 100%;
+}
+
+/* Responsive auto-fill grid — no media queries needed */
+.thumbnails-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+/* Each thumbnail image — styled via JS-injected class */
+.thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--thumb-radius);
+  cursor: pointer;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  opacity: 0.82;
+}
+
+.thumb:hover {
+  transform: scale(1.06) translateY(-2px);
+  opacity: 1;
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+/* Active/selected thumbnail */
+.thumb.active {
+  border-color: var(--thumb-ring);
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow-md);
+  transform: scale(1.04) translateY(-2px);
+}
+
+/* ── 10. FOOTER ─────────────────────────────────────────────── */
+.site-footer {
+  text-align: center;
+  padding: 18px 24px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+/* ── 11. RESPONSIVE BREAKPOINTS ─────────────────────────────── */
+
+/* Tablet: reduce nav button size a bit */
+@media (max-width: 768px) {
+  .gallery-wrapper {
+    padding: 24px 16px 32px;
+    gap: 24px;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  .theme-label {
+    display: none; /* show only icon on small screens */
+  }
+
+  .featured-row {
+    gap: 12px;
+  }
+
+  .nav-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+
+  .thumbnails-grid {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 8px;
+  }
+}
+
+/* Mobile: stack nicely */
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 0 16px;
+    height: 56px;
+  }
+
+  .thumbnails-grid {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 6px;
+  }
+
+  .nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

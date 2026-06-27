@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Image Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light-mode">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="header-icon">🖼️</span>
+        <h1>JS Image Gallery</h1>
+      </div>
+      <!-- Dark mode toggle button -->
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+        <span class="theme-label">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="gallery-wrapper">
+
+    <!-- Featured image display area -->
+    <section class="featured-section" aria-label="Featured image">
+
+      <!-- Image counter: shows "Image X of Y" -->
+      <div class="image-counter" id="image-counter">Image 1 of 10</div>
+
+      <!-- Navigation: Prev button + image + Next button -->
+      <div class="featured-row">
+        <button class="nav-btn" id="prev-btn" aria-label="Previous image">
+          <span>&#8592;</span>
+        </button>
+
+        <!-- The large featured image -->
+        <div class="featured-frame">
+          <img
+            id="featured-img"
+            src=""
+            alt="Featured image"
+            class="featured-img"
+          />
+          <!-- Fade overlay used for the smooth transition effect -->
+          <div class="fade-overlay" id="fade-overlay"></div>
+        </div>
+
+        <button class="nav-btn" id="next-btn" aria-label="Next image">
+          <span>&#8594;</span>
+        </button>
+      </div>
+
+      <!-- Keyboard shortcut hint -->
+      <p class="keyboard-hint">
+        Use <kbd>←</kbd> <kbd>→</kbd> arrow keys to navigate
+      </p>
+    </section>
+
+    <!-- Thumbnail strip — filled dynamically by script.js -->
+    <section class="thumbnails-section" aria-label="Thumbnail gallery">
+      <div class="thumbnails-grid" id="thumbnails-grid">
+        <!-- Thumbnails injected here by JavaScript loop -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>Built with ❤️ using Vanilla JS · Arrays · Loops · Functions · Events · DOM</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
